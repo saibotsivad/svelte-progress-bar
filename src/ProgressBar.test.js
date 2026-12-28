@@ -14,6 +14,19 @@ global.document = dom.window.document
 
 const get = (component, key) => component.$$.ctx[component.$$.props[key]]
 
+test('omitting width does not warn about a missing prop', () => {
+	const warn = console.warn
+	const warnings = []
+	try {
+		console.warn = message => warnings.push(String(message))
+		const bar = new ProgressBar({ target: document.body, props: { color: 'red' } })
+		bar.$destroy()
+	} finally {
+		console.warn = warn
+	}
+	assert.ok(!warnings.some(message => message.includes("expected prop 'width'")))
+})
+
 test('initialized it does not have width', async () => {
 	const bar = new ProgressBar({
 		target: document.querySelector('body'),
