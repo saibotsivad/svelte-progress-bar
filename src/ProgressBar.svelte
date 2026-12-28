@@ -20,7 +20,7 @@
 
 	// You can set the width manually, if you know the percent of completion, but if you're
 	// using the start/complete methods you won't need to set this.
-	export let width
+	export let width = undefined
 
 	// These are defaults that you shouldn't need to change, but are exposed here in case you do.
 	export let minimum = 0.08
